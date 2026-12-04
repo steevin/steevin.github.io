@@ -1,0 +1,16 @@
+{
+  "name": "SteeFC",
+  "short_name": "SteeFC",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1628",
+  "theme_color": "#0b1628",
+  "icons": [
+    {
+      "src": "./assets/steefc-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

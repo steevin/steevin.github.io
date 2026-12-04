@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b1628" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1628" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./assets/steefc-logo.svg" />
+    <title>SteeFC — Fútbol 3D</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="game-container" aria-label="Cancha de fútbol 3D"></div>
+
+    <!-- Broadcast HUD -->
+    <div class="hud-layer">
+      <div class="scorebug">
+        <div class="scorebug-row">
+          <img src="./assets/steefc-logo.svg" alt="SteeFC" class="scorebug-logo" />
+          <div class="team-chip">
+            <span id="hud-home-color" class="team-bar"></span>
+            <span id="hud-home-code">SFC</span>
+          </div>
+          <div id="hud-score" class="score-val">0 - 0</div>
+          <div class="team-chip">
+            <span id="hud-away-code">TIT</span>
+            <span id="hud-away-color" class="team-bar"></span>
+          </div>
+          <div id="hud-clock" class="clock-val">03:00</div>
+        </div>
+        <div id="hud-mini-stats" class="scorebug-sub">Atajadas 0-0 · Faltas 0-0</div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-camera" type="button" class="hud-btn">🎥 <span id="hud-camera-label">FIFA Broadcast</span> [C]</button>
+        <button id="btn-fullscreen" type="button" class="hud-btn" aria-label="Pantalla completa">⛶ Pantalla completa</button>
+        <button id="btn-mute" type="button" class="hud-btn">🔊 Audio</button>
+        <button id="btn-pause" type="button" class="hud-btn">⏸ Pausa [P]</button>
+      </div>
+
+      <div id="event-banner" class="event-banner" aria-live="polite">
+        <div id="event-banner-title">¡GOOOOOL!</div>
+        <div id="event-banner-sub"></div>
+      </div>
+
+      <div id="floating-power-meter" class="floating-power-meter" aria-hidden="true">
+        <div id="floating-power-label" class="floating-power-label">SUAVE / RASO</div>
+        <div class="floating-power-track">
+          <div id="floating-power-fill" class="floating-power-fill"></div>
+          <span class="floating-power-mark" style="left: 82%"></span>
+        </div>
+      </div>
+
+      <!-- FIFA Pre-Match Team Presentation Overlay -->
+      <div id="intro-lineup-card" class="intro-lineup-card" aria-live="polite">
+        <div id="intro-team-tag" class="intro-team-tag">TU EQUIPO</div>
+        <div id="intro-team-name" class="intro-team-name">LEGENDS FC</div>
+        <div id="intro-roster-list" class="intro-roster-list"></div>
+      </div>
+
+      <div id="celebration-picker" class="celebration-picker" hidden aria-label="Elige tu celebración">
+        <span class="celeb-title">Elige celebración</span>
+        <div class="celeb-buttons">
+          <button type="button" class="celeb-btn" data-celeb="siuuu"><kbd>1</kbd> 🦅 SIUUU (CR7)</button>
+          <button type="button" class="celeb-btn" data-celeb="messi"><kbd>2</kbd> ☝️ Al Cielo (Messi)</button>
+          <button type="button" class="celeb-btn" data-celeb="yamal"><kbd>3</kbd> 🤙 304 (Yamal)</button>
+          <button type="button" class="celeb-btn celeb-steevin" data-celeb="steevin"><kbd>4</kbd> 🤸 Backflip (Steevin)</button>
+        </div>
+      </div>
+
+      <button id="btn-skip-cutscene" type="button" class="skip-cutscene-btn" hidden>
+        ⏭ Saltar presentación [Espacio]
+      </button>
+
+      <div class="player-card">
+        <div class="player-card-head">
+          <span id="hud-player-num" class="player-num">#10</span>
+          <span id="hud-player-name" class="player-name">MESSI</span>
+          <span id="hud-player-star" class="star-badge">★ ESTRELLA</span>
+        </div>
+        <div class="bar-label">Energía</div>
+        <div class="bar-track"><div id="hud-stamina-fill" class="bar-fill stamina"></div></div>
+        <div id="hud-power-wrap" class="power-wrap">
+          <div class="bar-label">Potencia de disparo</div>
+          <div class="bar-track"><div id="hud-power-fill" class="bar-fill power"></div></div>
+        </div>
+      </div>
+
+      <div class="radar-wrap">
+        <canvas id="radar-canvas" width="184" height="114"></canvas>
+      </div>
+
+      <div id="hud-context-hint" class="controls-hint">
+        <kbd>WASD</kbd> Mover · <kbd>Espacio</kbd> Disparar / Barrida · <kbd>E</kbd> Pase
+      </div>
+
+      <!-- Mobile Touch Controls (Floating Thumb Joystick + Context Action Buttons) -->
+      <div id="touch-controls" class="touch-controls" aria-label="Controles táctiles">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-base" class="joystick-base">
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+          <span class="joystick-hint">Desliza para mover</span>
+        </div>
+
+        <div class="touch-actions">
+          <button id="tbtn-sprint" type="button" class="touch-btn tbtn-sprint">CORRER</button>
+          <button id="tbtn-special" type="button" class="touch-btn tbtn-special">FILTRAR</button>
+          <button id="tbtn-pass" type="button" class="touch-btn tbtn-pass">PASE</button>
+          <button id="tbtn-shoot" type="button" class="touch-btn tbtn-shoot" data-mode="attack">TIRAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start / Team Builder Modal -->
+    <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-title">
+      <div class="modal-inner">
+        <div class="brand-header">
+          <img src="./assets/steefc-logo.svg" alt="Logo de SteeFC" class="brand-logo" />
+          <div>
+            <h1 id="menu-title">SteeFC</h1>
+            <p class="modal-sub">
+              Elige el nombre de tu club, tu camiseta y <strong>4 jugadores de campo</strong> (el arquero Rojas #1 se incluye automáticamente; las estrellas que no elijas jugarán en el equipo rival).
+            </p>
+          </div>
+        </div>
+
+        <form id="team-setup-form" method="dialog">
+          <div class="setup-row">
+            <div class="field-group">
+              <label class="field-label" for="team-name-input">Nombre de tu equipo</label>
+              <input
+                id="team-name-input"
+                class="text-input"
+                type="text"
+                value="SteeFC"
+                placeholder="Ej: SteeFC, Inter Miami..."
+                required
+                minlength="2"
+                maxlength="18"
+                autocomplete="off"
+                autofocus
+              />
+              <div class="error-msg" role="alert">❌ Escribe un nombre de al menos 2 letras.</div>
+            </div>
+
+            <div class="field-group kit-group">
+              <span class="field-label">Camiseta</span>
+              <div id="kit-picker" class="kit-picker" role="radiogroup" aria-label="Color de camiseta"></div>
+            </div>
+          </div>
+
+          <div class="roster-header">
+            <span class="field-label">Selecciona tus 4 jugadores</span>
+            <span id="roster-counter" class="roster-counter">4 / 4 seleccionados</span>
+          </div>
+
+          <div id="player-picker" class="player-grid"></div>
+          <p id="roster-hint" class="roster-hint" aria-live="polite"></p>
+
+          <div class="controls-list compact">
+            <div><kbd>WASD</kbd> / <kbd>Flechas</kbd> Mover</div>
+            <div><kbd>Shift</kbd> Correr</div>
+            <div><kbd>Espacio</kbd> / <kbd>X</kbd> Disparar / Barrida</div>
+            <div><kbd>E</kbd> / <kbd>Z</kbd> Pase / Cambiar</div>
+            <div><kbd>Q</kbd> Filtrado / Tapar arquero</div>
+            <div><kbd>C</kbd> Cámara FIFA</div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-start-match" type="submit" value="play" class="btn-primary">¡Jugar Partido!</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Pause Modal -->
+    <dialog id="pause-dialog" aria-labelledby="pause-title">
+      <div class="modal-inner">
+        <h1 id="pause-title">Partido en Pausa</h1>
+        <p class="modal-sub">Ajusta tu estrategia o revisa los controles rápidos.</p>
+        <div class="controls-list">
+          <div><kbd>WASD</kbd> / <kbd>Flechas</kbd> Mover</div>
+          <div><kbd>Shift</kbd> Correr</div>
+          <div><kbd>Espacio</kbd> Disparar / Barrida</div>
+          <div><kbd>E</kbd> Pase / Cambiar</div>
+          <div><kbd>Q</kbd> Filtrado / Arquero</div>
+          <div><kbd>C</kbd> Cámara FIFA</div>
+        </div>
+        <form method="dialog" class="modal-actions">
+          <button value="menu" class="btn-secondary">Cambiar Equipos</button>
+          <button value="restart" class="btn-secondary">Reiniciar</button>
+          <button value="resume" class="btn-primary" autofocus>Continuar</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Full Time Modal -->
+    <dialog id="fulltime-dialog" aria-labelledby="ft-title">
+      <div class="modal-inner">
+        <h1 id="ft-title">Final del Partido</h1>
+        <p id="ft-teams" class="modal-sub"></p>
+        <div id="ft-score" class="ft-score">0 - 0</div>
+        <div id="ft-stats"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="menu" class="btn-secondary">Menú Principal</button>
+          <button value="rematch" class="btn-primary" autofocus>¡Revancha!</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

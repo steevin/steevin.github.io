@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#091124"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="32" y1="16" x2="224" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="cyanBolt" x1="78" y1="48" x2="178" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Shield Crest -->
+  <path d="M128 12 L218 42 L206 154 C201 196 168 228 128 244 C88 228 55 196 50 154 L38 42 Z"
+        fill="url(#shieldBg)" stroke="url(#goldTrim)" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Inner Diagonal Speed Stripes -->
+  <path d="M54 54 L128 28 L202 54 L193 148 C189 183 162 210 128 225 C94 210 67 183 63 148 Z"
+        fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+  <path d="M58 96 L198 62 L195 88 L60 122 Z" fill="rgba(56,189,248,0.16)"/>
+  <path d="M62 138 L194 104 L190 128 L65 160 Z" fill="rgba(250,204,21,0.12)"/>
+
+  <!-- Crown Accent at Top -->
+  <path d="M104 44 L114 30 L128 40 L142 30 L152 44 Z" fill="url(#goldTrim)"/>
+
+  <!-- Stylized Football + Dynamic S Emblem -->
+  <circle cx="128" cy="108" r="44" fill="#0b1324" stroke="url(#goldTrim)" stroke-width="5"/>
+  <!-- Pentagon facets -->
+  <polygon points="128,74 146,87 139,108 117,108 110,87" fill="rgba(56,189,248,0.22)" stroke="url(#cyanBolt)" stroke-width="2.2"/>
+  <path d="M128 64 L128 74 M146 87 L166 84 M110 87 L90 84 M139 108 L156 130 M117 108 L100 130"
+        stroke="rgba(103,232,249,0.55)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Bold Lightning S Monogram -->
+  <path d="M150 84 H116 L106 104 H136 L108 134 H144"
+        stroke="url(#goldTrim)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Banner Ribbon with STEEFC -->
+  <rect x="44" y="158" width="168" height="38" rx="10" fill="#091124" stroke="url(#goldTrim)" stroke-width="4"/>
+  <text x="128" y="184" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-weight="900" font-size="25" letter-spacing="2.5" fill="#ffffff">STEE<tspan fill="#facc15">FC</tspan></text>
+
+  <!-- Bottom Stars -->
+  <text x="128" y="218" text-anchor="middle" font-size="14" fill="#facc15" letter-spacing="4">★ ★ ★</text>
+</svg>
