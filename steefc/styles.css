@@ -1152,6 +1152,64 @@ body.in-cutscene .controls-hint {
   }
 }
 
+/* Mobile Portrait -> Landscape Prompt */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(7, 13, 27, 0.94);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  body:not(.allow-portrait) .rotate-overlay {
+    display: flex;
+  }
+}
+
+.rotate-card {
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rotate-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.rotate-phone-icon {
+  font-size: 46px;
+  animation: tilt-landscape 1.8s ease-in-out infinite;
+}
+
+@keyframes tilt-landscape {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rotate-card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.rotate-card p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
 .joystick-zone {
   position: absolute;
   left: 0;

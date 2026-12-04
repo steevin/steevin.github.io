@@ -189,9 +189,28 @@ renderPlayerPicker();
 // Open start menu modal on load
 menuDialog.showModal();
 
+const btnDismissRotate = document.getElementById('btn-dismiss-rotate');
+btnDismissRotate?.addEventListener('click', () => {
+  document.body.classList.add('allow-portrait');
+});
+
+async function tryAutoLandscapeOnMobile() {
+  if (!window.matchMedia?.('(pointer: coarse)').matches) return;
+  try {
+    const root = document.documentElement;
+    if (!isFullscreenActive() && root.requestFullscreen) {
+      await root.requestFullscreen({ navigationUI: 'hide' });
+    }
+    await screen.orientation?.lock?.('landscape');
+  } catch {
+    // iOS Safari & some browsers block programmatic orientation lock; rotate-overlay handles those gracefully
+  }
+}
+
 menuDialog.addEventListener('close', () => {
   const val = menuDialog.returnValue;
   menuDialog.returnValue = '';
+  tryAutoLandscapeOnMobile();
   if (val === 'play') {
     engine.startNewMatch(getCurrentMatchConfig());
   } else if (engine.state === 'MENU') {

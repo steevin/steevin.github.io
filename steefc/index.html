@@ -23,6 +23,17 @@
   <body>
     <div id="game-container" aria-label="Cancha de fútbol 3D"></div>
 
+    <!-- Portrait Rotate Prompt (for phones like iPhone where OS blocks programmatic orientation lock) -->
+    <div id="rotate-overlay" class="rotate-overlay" aria-live="polite">
+      <div class="rotate-card">
+        <img src="./assets/steefc-logo.svg" alt="SteeFC" class="rotate-logo" />
+        <div class="rotate-phone-icon" aria-hidden="true">📱</div>
+        <h2>Gira tu celular a horizontal</h2>
+        <p>SteeFC se disfruta mejor en pantalla horizontal estilo FIFA.</p>
+        <button id="btn-dismiss-rotate" type="button" class="btn-secondary">Continuar en vertical</button>
+      </div>
+    </div>
+
     <!-- Broadcast HUD -->
     <div class="hud-layer">
       <div class="scorebug">
