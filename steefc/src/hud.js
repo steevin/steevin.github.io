@@ -148,7 +148,21 @@ export class BroadcastHUD {
   }
 
   update(snapshot) {
-    const { score, matchTime, activePlayer, ballOwner, shotCharge, isChargingShot, players, ball, fouls, saves, state, setPiece } = snapshot;
+    const {
+      score,
+      matchTime,
+      activePlayer,
+      ballOwner,
+      shotCharge,
+      isChargingShot,
+      players,
+      ball,
+      fouls,
+      saves,
+      state,
+      setPiece,
+      localTeam = 0,
+    } = snapshot;
 
     if (this.elScore) this.elScore.textContent = `${score[0]} - ${score[1]}`;
     if (this.elClock) {
@@ -179,13 +193,13 @@ export class BroadcastHUD {
         shotCharge < 0.25 ? 'SUAVE / RASO' : shotCharge <= 0.82 ? 'POTENCIA IDEAL' : '¡MUY ALTO!';
     }
 
-    const isAttacking = (state === 'SET_PIECE' && setPiece?.team === 0) || (ballOwner && ballOwner.team === 0);
+    const isAttacking = (state === 'SET_PIECE' && setPiece?.team === localTeam) || (ballOwner && ballOwner.team === localTeam);
     document.body.classList.toggle('in-cutscene', state === 'INTRO' || state === 'GOAL');
 
     if (this.elContextHint) {
-      if (state === 'SET_PIECE' && setPiece?.team === 0) {
+      if (state === 'SET_PIECE' && setPiece?.team === localTeam) {
         this.elContextHint.innerHTML = `<kbd>A/D</kbd> Apuntar · <kbd>Espacio</kbd> Disparar · <kbd>E</kbd> Pase corto`;
-      } else if (ballOwner && ballOwner.team === 0) {
+      } else if (ballOwner && ballOwner.team === localTeam) {
         this.elContextHint.innerHTML = `<kbd>Espacio</kbd> Disparar · <kbd>E</kbd> Pase · <kbd>Q</kbd> Filtrado · <kbd>Shift</kbd> Correr`;
       } else {
         this.elContextHint.innerHTML = `<kbd>Espacio</kbd> Barrida · <kbd>E</kbd> Cambiar jugador · <kbd>Q</kbd> Tapar / Arquero`;

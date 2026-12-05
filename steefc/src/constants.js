@@ -245,13 +245,18 @@ export function buildCustomMatchConfig({
   teamName = 'SteeFC',
   kitId = 'blue',
   selectedPlayerIds = ['steevin', 'messi', 'yamal', 'silva'],
+  awayTeamName = '',
+  awayKitId = '',
 } = {}) {
   const cleanName = teamName.trim().slice(0, 18) || 'SteeFC';
   const homeKit = TEAM_KITS.find((k) => k.id === kitId) || TEAM_KITS[0];
-  const awayKit =
-    homeKit.id === 'red' || homeKit.id === 'white'
-      ? TEAM_KITS.find((k) => k.id === 'dark')
-      : TEAM_KITS.find((k) => k.id === 'white');
+  let awayKit = TEAM_KITS.find((k) => k.id === awayKitId && k.id !== homeKit.id);
+  if (!awayKit) {
+    awayKit =
+      homeKit.id === 'red' || homeKit.id === 'white'
+        ? TEAM_KITS.find((k) => k.id === 'dark')
+        : TEAM_KITS.find((k) => k.id === 'white');
+  }
 
   const chosenSet = new Set(selectedPlayerIds);
   let homeOutfield = PLAYER_POOL.filter((p) => chosenSet.has(p.id)).slice(0, 4);
@@ -262,11 +267,15 @@ export function buildCustomMatchConfig({
     }
   }
 
-  // Remaining players for CPU: prioritize any unpicked stars (Cristiano, Messi, Yamal) first!
+  // Remaining players for CPU / Player 2: prioritize any unpicked stars first!
   const remaining = PLAYER_POOL.filter((p) => !homeOutfield.some((h) => h.id === p.id));
   const awayStars = remaining.filter((p) => p.star);
   const awayGenerics = remaining.filter((p) => !p.star);
   const awayOutfield = [...awayStars, ...awayGenerics].slice(0, 4);
+
+  const cleanAwayName = awayTeamName.trim().slice(0, 18);
+  const finalAwayName = cleanAwayName ? cleanAwayName.toUpperCase() : awayStars.length ? 'TITANS FC' : 'RIVALS FC';
+  const finalAwayShort = cleanAwayName ? makeShortCode(cleanAwayName) : awayStars.length ? 'TIT' : 'RIV';
 
   return {
     home: {
@@ -279,8 +288,8 @@ export function buildCustomMatchConfig({
       players: [HOME_GK, ...assignFormation(homeOutfield, 0)],
     },
     away: {
-      name: awayStars.length ? 'TITANS FC' : 'RIVALS FC',
-      short: awayStars.length ? 'TIT' : 'RIV',
+      name: finalAwayName,
+      short: finalAwayShort,
       primary: awayKit.primary,
       secondary: awayKit.id === 'white' ? '#dc2626' : awayKit.secondary,
       shorts: awayKit.shorts,

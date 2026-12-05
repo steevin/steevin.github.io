@@ -19,6 +19,7 @@
         }
       }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
   </head>
   <body>
     <div id="game-container" aria-label="Cancha de fútbol 3D"></div>
@@ -189,8 +190,35 @@
             <div><kbd>C</kbd> Cámara FIFA</div>
           </div>
 
+          <div class="mp-box">
+            <div class="mp-head">
+              <span class="field-label">🌐 Multijugador Online 1 vs 1</span>
+              <span id="mp-status" class="mp-status">Juega con un amigo por link o código</span>
+            </div>
+            <div class="mp-controls">
+              <button id="btn-create-room" type="button" class="btn-secondary mp-btn">Crear Sala</button>
+              <div class="mp-join-group">
+                <input
+                  id="room-code-input"
+                  class="text-input mp-code-input"
+                  type="text"
+                  placeholder="CÓDIGO"
+                  maxlength="4"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  aria-label="Código de sala"
+                />
+                <button id="btn-join-room" type="button" class="btn-secondary mp-btn">Unirse</button>
+              </div>
+            </div>
+            <div id="mp-share-row" class="mp-share-row" hidden>
+              <span>Sala: <strong id="mp-room-code">----</strong></span>
+              <button id="btn-share-room" type="button" class="btn-primary mp-share-btn">📤 Compartir enlace</button>
+            </div>
+          </div>
+
           <div class="modal-actions">
-            <button id="btn-start-match" type="submit" value="play" class="btn-primary">¡Jugar Partido!</button>
+            <button id="btn-start-match" type="submit" value="play" class="btn-primary">¡Jugar vs CPU!</button>
           </div>
         </form>
       </div>

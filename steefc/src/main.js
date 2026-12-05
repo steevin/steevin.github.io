@@ -4,6 +4,7 @@ import { GameEngine } from './engine.js';
 import { BroadcastHUD } from './hud.js';
 import { audio } from './audio.js';
 import { buildCustomMatchConfig, PLAYER_POOL, TEAM_KITS } from './constants.js';
+import { MultiplayerClient } from './multiplayer.js';
 
 const container = document.getElementById('game-container');
 
@@ -84,6 +85,15 @@ const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnMute = document.getElementById('btn-mute');
 const btnPause = document.getElementById('btn-pause');
 const btnSkipCutscene = document.getElementById('btn-skip-cutscene');
+const btnCreateRoom = document.getElementById('btn-create-room');
+const btnJoinRoom = document.getElementById('btn-join-room');
+const roomCodeInput = document.getElementById('room-code-input');
+const mpStatus = document.getElementById('mp-status');
+const mpShareRow = document.getElementById('mp-share-row');
+const mpRoomCode = document.getElementById('mp-room-code');
+const btnShareRoom = document.getElementById('btn-share-room');
+
+const mp = new MultiplayerClient();
 
 let selectedKitId = 'blue';
 const selectedPlayerIds = new Set(['steevin', 'messi', 'yamal', 'silva']);
@@ -175,12 +185,114 @@ function renderPlayerPicker() {
   }
 }
 
-function getCurrentMatchConfig() {
+function getCurrentMatchConfig(extra = {}) {
   return buildCustomMatchConfig({
     teamName: teamNameInput.value,
     kitId: selectedKitId,
     selectedPlayerIds: [...selectedPlayerIds],
+    ...extra,
   });
+}
+
+// Wire 1v1 Online Multiplayer (PeerJS WebRTC)
+mp.setHandlers({
+  onStatus: (text, tone, code) => {
+    if (mpStatus) {
+      mpStatus.textContent = text;
+      mpStatus.dataset.tone = tone || 'info';
+    }
+    if (code && mp.role === 'host') {
+      mpRoomCode.textContent = code;
+      mpShareRow.hidden = false;
+    } else if (tone === 'error') {
+      mpShareRow.hidden = true;
+    }
+  },
+  onConnected: (role) => {
+    if (role === 'guest') {
+      mp.send({
+        type: 'hello',
+        name: teamNameInput.value,
+        kitId: selectedKitId,
+      });
+    }
+  },
+  onMessage: (msg) => {
+    if (mp.role === 'host') {
+      if (msg.type === 'hello') {
+        const matchConfig = getCurrentMatchConfig({
+          awayTeamName: msg.name || 'RIVAL FC',
+          awayKitId: msg.kitId || '',
+        });
+        engine.setNetworkMode('host', (payload) => mp.send(payload));
+        mp.send({ type: 'start', matchConfig });
+        if (menuDialog.open) menuDialog.close('online');
+        tryAutoLandscapeOnMobile();
+        engine.startNewMatch(matchConfig);
+      } else if (msg.type === 'input') {
+        engine.receiveRemoteInput(msg);
+      } else if (msg.type === 'action') {
+        engine.receiveRemoteAction(msg.action, msg.value);
+      }
+    } else if (mp.role === 'guest') {
+      if (msg.type === 'start') {
+        engine.setNetworkMode('guest', (payload) => mp.send(payload));
+        if (menuDialog.open) menuDialog.close('online');
+        tryAutoLandscapeOnMobile();
+        engine.startGuestMatch(msg.matchConfig);
+      } else if (msg.type === 'state') {
+        engine.applyRemoteSnapshot(msg.snapshot);
+      } else if (msg.type === 'event') {
+        engine.applyRemoteEvent(msg);
+      }
+    }
+  },
+  onDisconnected: () => {
+    hud.showBanner('RIVAL DESCONECTADO', 'Volviendo al modo local', 'foul', 3.0);
+    engine.setNetworkMode('solo', null);
+    mpShareRow.hidden = true;
+    if (mpStatus) {
+      mpStatus.textContent = 'Conexión cerrada';
+      mpStatus.dataset.tone = 'info';
+    }
+  },
+});
+
+btnCreateRoom?.addEventListener('click', () => {
+  mp.createRoom();
+});
+
+btnJoinRoom?.addEventListener('click', () => {
+  mp.joinRoom(roomCodeInput.value);
+});
+
+btnShareRoom?.addEventListener('click', async () => {
+  const code = mp.roomCode;
+  if (!code) return;
+  const url = `${window.location.origin}${window.location.pathname}?sala=${code}`;
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: 'SteeFC — Reto 1 vs 1',
+        text: `¡Únete a mi sala de SteeFC! Código: ${code}`,
+        url,
+      });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      btnShareRoom.textContent = '✅ Enlace copiado';
+      setTimeout(() => { btnShareRoom.textContent = '📤 Compartir enlace'; }, 2200);
+    }
+  } catch {}
+});
+
+// Auto-fill room code if opened from a shared ?sala=XXXX link
+const urlRoomCode = new URLSearchParams(window.location.search).get('sala');
+if (urlRoomCode && roomCodeInput) {
+  roomCodeInput.value = urlRoomCode.toUpperCase().slice(0, 4);
+  if (mpStatus) {
+    mpStatus.textContent = `Invitación a sala ${roomCodeInput.value} — pulsa "Unirse"`;
+    mpStatus.dataset.tone = 'ready';
+  }
 }
 
 renderKitPicker();
@@ -210,6 +322,9 @@ async function tryAutoLandscapeOnMobile() {
 menuDialog.addEventListener('close', () => {
   const val = menuDialog.returnValue;
   menuDialog.returnValue = '';
+  if (val === 'online') return; // Match already started via WebRTC room
+  mp.disconnect();
+  engine.setNetworkMode('solo', null);
   tryAutoLandscapeOnMobile();
   if (val === 'play') {
     engine.startNewMatch(getCurrentMatchConfig());
