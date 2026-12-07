@@ -240,7 +240,7 @@
       <div class="logo">V</div>
     </div>
     <h1>VinHub</h1>
-    <p id="last-update">Última actualización: 20 de junio de 2026</p>
+    <p id="last-update">Última actualización: 7 de diciembre de 2026</p>
   </header>
 
   <!-- Language selector -->
@@ -281,22 +281,23 @@
     </section>
 
     <section>
-      <h2>4. Inteligencia Artificial (Google Gemini)</h2>
-      <p>VinHub utiliza <strong>Google Gemini mediante Firebase AI Logic</strong> para ofrecer funciones opcionales de inteligencia artificial. Cuando decides utilizar una de estas funciones, se envía a Google únicamente la información necesaria para procesar tu solicitud. Según la función, puede incluir:</p>
+      <h2>4. Inteligencia Artificial</h2>
+      <p>VinHub usa inteligencia artificial en las funciones que decides utilizar, como el asistente financiero, la importación de SMS y notificaciones de Apple Pay, el escaneo de recibos y extractos, el registro por voz, la categorización y los análisis del panel.</p>
+      <p><strong>En tu dispositivo:</strong> cuando descargas el modelo SteeLM, o cuando tu dispositivo ofrece Apple Intelligence, muchas de estas solicitudes se procesan localmente y no salen de tu dispositivo. La lectura de comprobantes compartidos con VinHub, de tablas de extractos y de códigos QR de facturas electrónicas también se hace en el dispositivo con Vision de Apple.</p>
+      <p><strong>Con Google Gemini:</strong> algunas funciones, como el análisis de imágenes y los análisis del panel, y cualquier solicitud que no pueda resolverse en el dispositivo, utilizan <strong>Google Gemini a través de Firebase AI Logic</strong>. En esos casos se envía a Google solo la información necesaria para la solicitud, que puede incluir:</p>
       <ul>
         <li>Consultas y mensajes enviados al asistente financiero.</li>
         <li>SMS bancarios o notificaciones que seleccionas para importar.</li>
-        <li>Imágenes de recibos, texto obtenido mediante OCR y detalles del recibo.</li>
+        <li>Imágenes de recibos o extractos, texto obtenido mediante OCR y sus detalles.</li>
         <li>Descripciones, montos y categorías de transacciones para clasificación o detección de anomalías.</li>
-        <li>Contexto o resúmenes relevantes de transacciones, presupuestos, suscripciones, metas o préstamos para generar análisis y explicaciones.</li>
+        <li>Contexto o resúmenes de transacciones, presupuestos, suscripciones, metas o préstamos para generar análisis.</li>
       </ul>
-      <p>VinHub aplica filtros para ocultar identificadores comunes —como correos, teléfonos, números de tarjeta y códigos de verificación— en solicitudes de texto cuando corresponde. Sin embargo, el contenido que seleccionas, especialmente imágenes o texto libre, todavía puede contener información personal o financiera.</p>
-      <p>Estas funciones solo se activan cuando las solicitas y puedes usar las funciones no relacionadas con IA sin enviar contenido a Gemini. Google procesa esta información conforme a sus términos y a su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</p>
+      <p>VinHub te pide permiso antes del primer envío a Gemini y puedes retirarlo en cualquier momento en <strong>Ajustes → Datos e inteligencia artificial</strong>. Si no lo permites, el registro manual y las funciones locales siguen disponibles. VinHub oculta identificadores comunes —correos, teléfonos, números de tarjeta y códigos de verificación— en las solicitudes de texto cuando corresponde; aun así, las imágenes o el texto libre que eliges pueden contener información personal o financiera. Google procesa esta información conforme a sus términos y a su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</p>
     </section>
 
     <section>
       <h2>5. No Vendemos tus Datos</h2>
-      <p>VinHub <strong>no vende ni alquila</strong> tu información personal o financiera. Solo compartimos o permitimos el procesamiento de datos por los proveedores necesarios para operar la app, como Apple, Google Firebase, Google Gemini y Google Mobile Ads, según se describe en esta política.</p>
+      <p>VinHub <strong>no vende ni alquila</strong> tu información personal o financiera y no muestra publicidad. Solo permitimos el procesamiento de datos por los proveedores necesarios para operar la app —Apple, Google Firebase y Google Gemini— según se describe en esta política.</p>
     </section>
 
     <section>
@@ -305,10 +306,9 @@
     </section>
 
     <section>
-      <h2>7. Datos Técnicos, Publicidad y Análisis</h2>
-      <p>La versión gratuita de VinHub puede mostrar anuncios mediante <strong>Google Mobile Ads (AdMob)</strong>. Este SDK puede recopilar o procesar identificadores del dispositivo, dirección IP y ubicación aproximada derivada de ella, interacción con la app y los anuncios, datos publicitarios, así como información de errores y rendimiento.</p>
-      <p>Google puede utilizar estos datos para mostrar anuncios, limitar el fraude, medir el rendimiento y realizar análisis, de acuerdo con la configuración del dispositivo, los permisos aplicables y sus propias políticas. VinHub no proporciona a AdMob tu base de datos financiera, tus credenciales ni el contenido de tus consultas de IA.</p>
-      <p>Apple también puede recopilar información técnica y de rendimiento mediante iOS y App Store conforme a sus políticas.</p>
+      <h2>7. Datos Técnicos y Análisis</h2>
+      <p>VinHub <strong>no muestra anuncios</strong> ni utiliza SDKs de publicidad, analítica o informes de errores de terceros. Firebase se usa para autenticación, sincronización (Firestore), App Check (verificación de que las solicitudes provienen de la app auténtica), notificaciones push y Firebase AI Logic.</p>
+      <p>Apple puede recopilar información técnica y de rendimiento mediante iOS y App Store conforme a sus políticas.</p>
     </section>
 
     <section>
@@ -318,7 +318,7 @@
 
     <section>
       <h2>9. Eliminación de Datos</h2>
-      <p>Tienes el control total de tu información. Puedes eliminar permanentemente tu cuenta y borrar de inmediato todos tus registros (tanto locales en el dispositivo como sincronizados en Firebase) directamente desde la aplicación en <strong>Ajustes → Zona de Peligro → Eliminar Cuenta</strong>.</p>
+      <p>Tienes el control total de tu información. Puedes eliminar permanentemente tu cuenta y borrar todos tus registros (tanto locales en el dispositivo como sincronizados en Firebase) directamente desde la aplicación en <strong>Ajustes → Zona de Peligro → Eliminar Cuenta</strong>. Si iniciaste sesión con Apple, VinHub también revoca el acceso de Apple. Además, nuestro servidor elimina automáticamente cualquier dato que quede asociado a una cuenta borrada.</p>
       <p>También puedes solicitar la eliminación manual enviando un correo electrónico a <a href="mailto:daniel@steevin.com">daniel@steevin.com</a>.</p>
     </section>
 
@@ -367,22 +367,23 @@
     </section>
 
     <section>
-      <h2>4. Artificial Intelligence (Google Gemini)</h2>
-      <p>VinHub uses <strong>Google Gemini through Firebase AI Logic</strong> to provide optional artificial intelligence features. When you choose to use one of these features, only the information needed to process your request is sent to Google. Depending on the feature, this may include:</p>
+      <h2>4. Artificial Intelligence</h2>
+      <p>VinHub uses artificial intelligence in features you choose to use, such as the financial assistant, SMS and Apple Pay notification import, receipt and statement scanning, voice entry, categorization, and dashboard insights.</p>
+      <p><strong>On your device:</strong> when you download the SteeLM model, or when your device offers Apple Intelligence, many of these requests are processed locally and never leave your device. Reading receipts shared with VinHub, statement tables, and electronic-invoice QR codes also happens on device with Apple Vision.</p>
+      <p><strong>With Google Gemini:</strong> some features, such as image analysis and dashboard insights, and any request that cannot be handled on device, use <strong>Google Gemini through Firebase AI Logic</strong>. In those cases only the information needed for the request is sent to Google, which may include:</p>
       <ul>
         <li>Prompts and messages sent to the financial assistant.</li>
         <li>Banking SMS messages or notifications you select for import.</li>
-        <li>Receipt images, OCR-extracted text, and receipt details.</li>
+        <li>Receipt or statement images, OCR-extracted text, and their details.</li>
         <li>Transaction descriptions, amounts, and categories for classification or anomaly detection.</li>
-        <li>Relevant context or summaries of transactions, budgets, subscriptions, goals, or loans used to generate insights and explanations.</li>
+        <li>Context or summaries of transactions, budgets, subscriptions, goals, or loans used to generate insights.</li>
       </ul>
-      <p>VinHub applies filters to conceal common identifiers—such as email addresses, phone numbers, card numbers, and verification codes—in text requests where applicable. However, content you select, especially images or free-form text, may still contain personal or financial information.</p>
-      <p>These features are activated only when you request them, and you can use non-AI features without sending content to Gemini. Google processes this information under its terms and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+      <p>VinHub asks for your permission before the first request to Gemini, and you can withdraw it at any time in <strong>Settings → Data and artificial intelligence</strong>. If you do not allow it, manual entry and on-device features remain available. VinHub conceals common identifiers—email addresses, phone numbers, card numbers, and verification codes—in text requests where applicable; however, images or free-form text you choose may still contain personal or financial information. Google processes this information under its terms and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
     </section>
 
     <section>
       <h2>5. We Do Not Sell Your Data</h2>
-      <p>VinHub <strong>does not sell or rent</strong> your personal or financial information. We only share data with, or allow it to be processed by, providers required to operate the app, such as Apple, Google Firebase, Google Gemini, and Google Mobile Ads, as described in this policy.</p>
+      <p>VinHub <strong>does not sell or rent</strong> your personal or financial information and does not show ads. We only allow data to be processed by providers required to operate the app—Apple, Google Firebase, and Google Gemini—as described in this policy.</p>
     </section>
 
     <section>
@@ -391,10 +392,9 @@
     </section>
 
     <section>
-      <h2>7. Technical Data, Advertising, and Analytics</h2>
-      <p>The free version of VinHub may display ads through <strong>Google Mobile Ads (AdMob)</strong>. This SDK may collect or process device identifiers, IP address and approximate location derived from it, interactions with the app and ads, advertising data, and crash or performance information.</p>
-      <p>Google may use this data to serve ads, prevent fraud, measure performance, and perform analytics, according to device settings, applicable permissions, and its own policies. VinHub does not provide AdMob with your financial database, credentials, or AI prompt content.</p>
-      <p>Apple may also collect technical and performance information through iOS and the App Store under its policies.</p>
+      <h2>7. Technical Data and Analytics</h2>
+      <p>VinHub <strong>does not show ads</strong> and does not use third-party advertising, analytics, or crash-reporting SDKs. Firebase is used for authentication, sync (Firestore), App Check (verifying that requests come from the genuine app), push notifications, and Firebase AI Logic.</p>
+      <p>Apple may collect technical and performance information through iOS and the App Store under its own policies.</p>
     </section>
 
     <section>
@@ -404,8 +404,8 @@
 
     <section>
       <h2>9. Data Deletion</h2>
-      <p>You have full control over your information. You can permanently delete your account and immediately wipe all records (both local and Firebase cloud sync data) directly from the application in <strong>Settings → Danger Zone → Delete Account</strong>.</p>
-      <p>You can also request manual deletion by sending an email to <a href="mailto:daniel@steevin.com">daniel@steevin.com</a>.</p>
+      <p>You are in full control of your information. You can permanently delete your account and all your records (both local on the device and synced to Firebase) directly from the app in <strong>Settings → Danger Zone → Delete Account</strong>. If you signed in with Apple, VinHub also revokes Apple's access. In addition, our server automatically removes any data still associated with a deleted account.</p>
+      <p>You can also request manual deletion by emailing <a href="mailto:daniel@steevin.com">daniel@steevin.com</a>.</p>
     </section>
 
     <section>
@@ -442,12 +442,12 @@
     if (lang === 'es') {
       document.getElementById('content-es').classList.add('active');
       document.querySelector('.lang-btn[onclick="switchLanguage(\'es\')"]').classList.add('active');
-      document.getElementById('last-update').innerText = "Última actualización: 20 de junio de 2026";
+      document.getElementById('last-update').innerText = "Última actualización: 7 de diciembre de 2026";
       document.title = "Política de Privacidad — VinHub";
     } else {
       document.getElementById('content-en').classList.add('active');
       document.querySelector('.lang-btn[onclick="switchLanguage(\'en\')"]').classList.add('active');
-      document.getElementById('last-update').innerText = "Last updated: June 20, 2026";
+      document.getElementById('last-update').innerText = "Last updated: December 7, 2026";
       document.title = "Privacy Policy — VinHub";
     }
   }
