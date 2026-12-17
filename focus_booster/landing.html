@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2440e6">
+<title>Gimnasio cerebral</title>
+<meta name="claude:search" content="Página de presentación del Gimnasio cerebral, una app web gratuita de ejercicios breves de enfoque. Muestra una respiración en caja dibujada como una pista de atletismo que se puede seguir en vivo, la rutina guiada de cinco minutos como tabla de parciales, cuatro estaciones de entrenamiento y tres dificultades como discos de pesas. Estilo deportivo con campo cobalto, acento mandarina y tipografía ancha, como un cartel de gimnasio.">
+<meta name="description" content="Respiración, memoria, atención selectiva y búsqueda visual en sesiones de 2 a 5 minutos. Sin cuentas, con tu progreso guardado solo en tu navegador.">
+<link rel="canonical" href="https://steevin.com/focus_booster/landing.html">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/steevin-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<script>try{const t=localStorage.getItem('steevin-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(_){}</script>
+<style>
+:root{color-scheme:light dark;
+  --field:light-dark(#2440e6,#14206e);--deep:light-dark(#1a2fb0,#0c1550);--on:#fff;
+  --bg:light-dark(#f4f6ff,#0b1030);--card:light-dark(#fff,#141c48);--ink:light-dark(#0c1440,#eef1ff);--muted:light-dark(#4a5384,#a9b1dc);--line:light-dark(#d3d9f5,#2a346b);
+  --hot:#ff6a3d;--sky:light-dark(#dfe6ff,#1c2766);
+  --wide:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--wide);font-variation-settings:"wdth" 100;overflow-x:clip}
+h1,h2,h3{font-family:var(--wide);font-weight:850;font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.02em;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,5.6vw,72px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:22px}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+.band{padding-block:clamp(36px,5vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;border:2px solid var(--hot);background:var(--hot);color:#1a0a04;font:800 16px var(--wide);font-variation-settings:"wdth" 112;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.line{background:transparent;color:var(--on);border-color:color-mix(in srgb,#fff 45%,transparent)}
+.btn.line:hover{background:#fff;color:var(--field)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:var(--muted)}
+
+.top{background:var(--field);color:var(--on)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:900 18px var(--wide);font-variation-settings:"wdth" 125;text-decoration:none}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--hot);color:#1a0a04;font-size:15px}
+header nav{display:flex;gap:22px;align-items:center}
+header nav a:not(.btn){text-decoration:none;font-weight:600;opacity:.85}
+header nav a:not(.btn):hover{opacity:1;text-decoration:underline}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:720px){header nav a:not(.btn){display:none}}
+
+.hero{padding-top:clamp(12px,2vw,32px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero-copy{display:grid;gap:24px}
+.hero .lead{color:color-mix(in srgb,#fff 82%,transparent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{padding:6px 12px;border-radius:999px;background:var(--deep);font-size:14px;font-weight:600}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.track{background:var(--deep);border-radius:32px;padding-bottom:24px}
+.pitch{position:relative;padding:clamp(40px,6vw,64px)}
+.track svg{display:block;width:100%;height:auto;overflow:visible}
+.lane{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:1.2}
+.ground{fill:#c9472a}
+.inner{fill:#2f8a5a}
+.trail{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.runner{fill:var(--hot);stroke:#fff;stroke-width:1.2}
+.lbl{position:absolute;font:800 13px var(--wide);font-variation-settings:"wdth" 120;color:#fff;opacity:.55;transition:opacity .3s,color .3s}
+.lbl.on{opacity:1;color:var(--hot)}
+.l0{left:50%;bottom:clamp(12px,2vw,22px);transform:translateX(-50%)}
+.l2{left:50%;top:clamp(12px,2vw,22px);transform:translateX(-50%)}
+.l1,.l3{top:50%;writing-mode:vertical-rl}
+.l1{right:clamp(12px,2vw,22px);transform:translateY(-50%) rotate(180deg)}
+.l3{left:clamp(12px,2vw,22px);transform:translateY(-50%)}
+.board{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.board div{text-align:center;color:#fff}
+.word{font:900 clamp(30px,4.6vw,52px)/1 var(--wide);font-variation-settings:"wdth" 125}
+.count{font:800 clamp(56px,8vw,96px)/1 var(--wide);font-variant-numeric:tabular-nums;color:var(--hot)}
+.track-foot{padding-inline:clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0}
+.track-foot p{font-size:14px;color:color-mix(in srgb,#fff 78%,transparent);max-width:28em}
+.track-foot .btn{min-height:44px;padding:0 18px}
+
+.splits .wrap{display:grid;gap:32px}
+.split-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.clock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--card)}
+.clock div{padding:24px;display:grid;gap:8px;border-inline-start:2px solid var(--ink)}
+.clock div:first-child{border-inline-start:0}
+.clock .t{font:800 clamp(40px,5vw,60px)/1 var(--wide);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.clock .t small{font-size:.4em;color:var(--muted);letter-spacing:0;margin-left:4px}
+.clock b{font-size:19px}
+.clock p{color:var(--muted);font-size:15px}
+.clock .end{background:var(--hot);color:#1a0a04}
+.clock .end :is(p,small){color:#1a0a04}
+@media(max-width:700px){.clock{grid-template-columns:minmax(0,1fr)}.clock div{border-inline-start:0;border-top:2px solid var(--ink)}.clock div:first-child{border-top:0}}
+
+.stations{background:var(--sky)}
+.stations .wrap{display:grid;gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.st{background:var(--card);border-radius:24px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.st .art{height:220px;display:grid;place-items:center;position:relative}
+.st .no{position:absolute;top:14px;left:16px;font:800 13px var(--wide);color:#fff;opacity:.8}
+.st .txt{padding:22px;display:grid;gap:8px;align-content:start}
+.st p{color:var(--muted);font-size:15px}
+.a1{background:#2f8a5a}.a2{background:var(--field)}.a3{background:#0c1440}.a4{background:var(--hot)}
+.a4 .no{color:#1a0a04}
+.orb{width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 0 0 16px #ffffff33,0 0 0 32px #ffffff1a}
+.mini{display:grid;gap:6px}
+.mini i{display:block;width:30px;height:30px;border-radius:8px;background:#ffffff26}
+.mini i.l{background:var(--hot)}
+.stroop{font:900 44px var(--wide);font-variation-settings:"wdth" 125;color:#4f8bff;text-align:center;line-height:1}
+.stroop span{display:block;font:600 13px var(--wide);color:#fff;opacity:.7;margin-top:10px}
+.num i{display:grid;place-items:center;width:26px;height:26px;background:#ffffff59;font:800 12px var(--wide);font-style:normal;color:#1a0a04;border-radius:7px}
+.num i.l{background:#1a0a04;color:#fff}
+
+.levels .wrap{display:grid;gap:32px}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px}
+.bar{display:flex;align-items:center;height:96px}
+.bar .rod{height:10px;flex:1;background:var(--muted);border-radius:5px}
+.bar .grip{height:14px;width:22%;background:var(--ink);border-radius:4px}
+.bar .pl{width:16px;border-radius:5px;margin-inline:2px;background:var(--hot)}
+.bar .pl:nth-child(even){background:var(--field)}
+.lv ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted);font-size:15px}
+.lv li b{color:var(--ink)}
+
+.priv{background:var(--ink);color:var(--bg)}
+.priv .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(24px,4vw,56px)}
+.priv div{display:grid;gap:10px;align-content:start}
+.priv .big{font:900 clamp(64px,9vw,112px)/.9 var(--wide);font-variation-settings:"wdth" 125;color:var(--hot)}
+.priv p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+
+.final{background:var(--hot);color:#1a0a04}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.final h2{font-size:clamp(36px,5vw,64px)}
+.final p{font-size:18px;margin-top:12px}
+.final .btn{background:#1a0a04;color:#fff;border-color:#1a0a04;justify-self:end}
+.final .btn:hover{background:#fff;color:#1a0a04;border-color:#fff}
+@media(max-width:760px){.final .wrap{grid-template-columns:minmax(0,1fr)}.final .btn{justify-self:start}}
+footer{background:#1a0a04;color:#f4d9cf}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+@media(prefers-reduced-motion:reduce){.lbl{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="band" style="padding-block:0">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Gimnasio cerebral, volver al sitio de Steevin"><b>GC</b>Gimnasio cerebral</a>
+      <nav aria-label="Secciones">
+        <a href="#rutina">Rutina</a>
+        <a href="#estaciones">Estaciones</a>
+        <a href="#privacidad">Privacidad</a>
+        <a class="btn" href="/focus_booster.html">Entrenar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="band hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Calienta la mente antes de trabajar.</h1>
+        <p class="lead">Una sesión de cinco minutos: respiras, entrenas memoria y atención, y vuelves a la tarea que escribiste al empezar.</p>
+        <div class="cta">
+          <a class="btn" href="/focus_booster.html">Empezar la rutina</a>
+          <a class="btn line" href="#estaciones">Ver estaciones</a>
+        </div>
+        <ul class="tags"><li>Gratis</li><li>Sin cuentas</li><li>En el navegador</li></ul>
+      </div>
+
+      <figure class="track" style="margin:0" aria-label="Demostración de respiración en caja sobre una pista">
+        <div class="pitch">
+        <svg viewBox="-14 -14 128 128" aria-hidden="true">
+          <rect class="ground" x="-12" y="-12" width="124" height="124" rx="22"/>
+          <rect class="inner" x="12" y="12" width="76" height="76" rx="4"/>
+          <rect class="lane" x="-8" y="-8" width="116" height="116" rx="19"/>
+          <rect class="lane" x="-4" y="-4" width="108" height="108" rx="15"/>
+          <rect class="lane" x="0" y="0" width="100" height="100" rx="11"/>
+          <rect class="lane" x="4" y="4" width="92" height="92" rx="7"/>
+          <rect class="lane" x="8" y="8" width="84" height="84" rx="4"/>
+          <path class="trail" id="trail" d=""/>
+          <circle class="runner" id="dot" r="4.2" cx="2" cy="98"/>
+        </svg>
+        <span class="lbl l0" id="s0">INHALA →</span>
+        <span class="lbl l1" id="s1">RETÉN →</span>
+        <span class="lbl l2" id="s2">← EXHALA</span>
+        <span class="lbl l3" id="s3">RETÉN →</span>
+        <div class="board"><div><div class="word" id="word" aria-live="polite">Inhala</div><div class="count" id="count">4</div></div></div>
+        </div>
+      <figcaption class="track-foot">
+            <p>Respiración en caja, como en la estación Calma: sigue al corredor, cuatro segundos por recta.</p>
+            <button class="btn line" id="play" type="button" aria-pressed="true">Pausar</button>
+          </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="band splits" id="rutina">
+    <div class="wrap">
+      <div class="split-head">
+        <h2>La rutina, en parciales</h2>
+        <p class="lead">Tres tramos encadenados. Cada uno se cierra solo y pasa al siguiente.</p>
+      </div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </section>
+
+  <section class="band stations" id="estaciones">
+    <div class="wrap">
+      <h2>Cuatro estaciones</h2>
+      <div class="grid4">
+        <article class="st"><div class="art a1"><span class="no">Estación 1</span><span class="orb"></span></div>
+          <div class="txt"><h3>Calma</h3><p>Respiración en caja con señales suaves de sonido y un temporizador Pomodoro para el bloque de trabajo que sigue.</p></div></article>
+        <article class="st"><div class="art a2"><span class="no">Estación 2</span><div class="mini" id="mem" style="grid-template-columns:repeat(4,30px)"></div></div>
+          <div class="txt"><h3>Memoria</h3><p>Se encienden luces en orden y las repites. Cada acierto alarga la secuencia.</p></div></article>
+        <article class="st"><div class="art a3"><span class="no">Estación 3</span><div class="stroop">ROJO<span>¿De qué color es la tinta?</span></div></div>
+          <div class="txt"><h3>Colores</h3><p>Responde al color de la tinta y no a la palabra. Entrena la atención selectiva.</p></div></article>
+        <article class="st"><div class="art a4"><span class="no">Estación 4</span><div class="mini num" id="num" style="grid-template-columns:repeat(5,26px);gap:5px"></div></div>
+          <div class="txt"><h3>Números</h3><p>Encuentra los números en orden en una tabla desordenada, lo más rápido que puedas.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band levels">
+    <div class="wrap">
+      <div class="split-head">
+        <h2>Elige el peso</h2>
+        <p class="lead">Tus marcas se comparan solo con sesiones del mismo nivel.</p>
+      </div>
+      <div class="plates" id="plates"></div>
+    </div>
+  </section>
+
+  <section class="band priv" id="privacidad">
+    <div class="wrap">
+      <div><span class="big">0</span><h3>cuentas</h3><p>Abres la página y empiezas. Sin registro ni correos.</p></div>
+      <div><span class="big">100</span><h3>sesiones de historial</h3><p>Resultado, precisión y tiempo de las últimas sesiones, con filtro por ejercicio.</p></div>
+      <div><span class="big">1</span><h3>lugar de guardado</h3><p>Tu navegador. La tarea, las marcas y el historial no salen de tu dispositivo.</p></div>
+    </div>
+  </section>
+
+  <section class="band final">
+    <div class="wrap">
+      <div><h2>¿Qué quieres terminar hoy?</h2><p>Escríbelo, calienta cinco minutos y vuelve a ello.</p></div>
+      <a class="btn" href="/focus_booster.html">Abrir el gimnasio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <p>Gimnasio cerebral · un proyecto de <a href="/">Steevin</a></p>
+    <p>Los resultados reflejan tu práctica en estos ejercicios, no una medida clínica.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  const splits = [
+    { at: '1:00', n: 'Respiración', d: 'Sigue el círculo durante un minuto.' },
+    { at: '3:00', n: 'Memoria', d: 'Repite secuencias hasta fallar o llegar a dos minutos.' },
+    { at: '5:00', n: 'Colores', d: 'Responde al color de la tinta, no a la palabra.', end: 1 }
+  ];
+  $('clock').innerHTML = splits.map(x => `<div class="${x.end ? 'end' : ''}"><span class="t">${x.at}<small>min</small></span><b>${x.n}</b><p>${x.d}</p></div>`).join('');
+
+  const levels = [
+    { n: 'Inicial', p: 1, l: ['2', '3×3', 'sin reloj'] },
+    { n: 'Intermedia', p: 2, l: ['3', '4×4', '30 s'] },
+    { n: 'Avanzada', p: 3, l: ['4', '5×5', '30 s, más penalización'] }
+  ];
+  const plate = (i) => `<span class="pl" style="height:${88 - i * 18}px"></span>`;
+  const side = n => Array.from({ length: n }, (_, i) => plate(i));
+  $('plates').innerHTML = levels.map(x => `<div class="lv"><div class="bar" aria-hidden="true"><span class="rod"></span>${side(x.p).reverse().join('')}<span class="grip"></span>${side(x.p).join('')}<span class="rod"></span></div><h3>${x.n}</h3><ul><li><b>Memoria:</b> ${x.l[0]} luces al empezar</li><li><b>Números:</b> tabla de ${x.l[1]}</li><li><b>Colores:</b> ${x.l[2]}</li></ul></div>`).join('');
+
+  const lit = [1, 6, 11, 13];
+  $('mem').innerHTML = Array.from({ length: 16 }, (_, i) => `<i class="${lit.includes(i) ? 'l' : ''}"></i>`).join('');
+  const nums = [7, 19, 2, 24, 11, 15, 4, 22, 9, 1, 20, 13, 25, 6, 17, 3, 10, 18, 8, 23, 12, 21, 5, 16, 14];
+  $('num').innerHTML = nums.map(n => `<i class="${n < 4 ? 'l' : ''}">${n}</i>`).join('');
+
+  // Box breathing: the runner covers one straight every 4 s, counter-clockwise from bottom-left.
+  const c = [[2, 98], [98, 98], [98, 2], [2, 2], [2, 98]];
+  const words = ['Inhala', 'Retén', 'Exhala', 'Retén'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const leg = 4000;
+  let running = !reduce, t0 = performance.now(), held = 0, last = -1;
+
+  function frame(now) {
+    const t = running ? (now - t0) % (leg * 4) : held;
+    held = t;
+    const k = Math.floor(t / leg), f = (t % leg) / leg;
+    const [ax, ay] = c[k], [bx, by] = c[k + 1];
+    const x = ax + (bx - ax) * f, y = ay + (by - ay) * f;
+    $('dot').setAttribute('cx', x); $('dot').setAttribute('cy', y);
+    $('trail').setAttribute('d', 'M' + c.slice(0, k + 1).map(p => p.join(' ')).join(' L') + ` L${x} ${y}`);
+    $('count').textContent = Math.ceil(4 - f * 4);
+    if (k !== last) {
+      last = k;
+      $('word').textContent = words[k];
+      for (let i = 0; i < 4; i++) $('s' + i).classList.toggle('on', i === k);
+    }
+    if (running) requestAnimationFrame(frame);
+  }
+
+  function setPlay(on) {
+    running = on;
+    $('play').textContent = on ? 'Pausar' : 'Seguir el ritmo';
+    $('play').setAttribute('aria-pressed', String(on));
+    if (on) { t0 = performance.now() - held; requestAnimationFrame(frame); }
+  }
+  $('play').addEventListener('click', () => setPlay(!running));
+  setPlay(running);
+  if (!running) frame(performance.now());
+}
+</script>
+</body>
+</html>
